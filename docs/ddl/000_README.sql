@@ -1,0 +1,34 @@
+-- ============================================================
+-- CrowdFunding Channel — データベース DDL 概要
+-- ============================================================
+--
+-- DB: PostgreSQL
+-- ORM: Drizzle ORM (Next.js側) / SQLAlchemy 2.0 (Python側)
+--
+-- 実行順序（外部キー依存関係に基づく）:
+--
+--   001_platforms.sql           -- CF事業者マスター（基盤テーブル）
+--   002_funds.sql               -- ファンド情報・履歴 → platforms
+--   003_scores.sql              -- スコアリング履歴 → platforms
+--   004_market_stats.sql        -- 月次マーケット統計（独立）
+--   005_subscribers.sql         -- NL・アラート登録者 + ファンドアラート条件
+--   006_articles.sql            -- 記事メタデータ（独立）
+--   007_chat_sessions.sql       -- AIチャットボット履歴 → subscribers
+--   008_scrape_logs.sql         -- スクレイピング実行ログ → platforms
+--   009_notifications.sql       -- 通知送信履歴 → subscribers, funds, platforms
+--
+-- ER概要:
+--
+--   platforms (1) ──< funds (N)
+--   platforms (1) ──< scores (N)
+--   platforms (1) ──< scrape_logs (N)
+--   subscribers (1) ──< fund_alert_subscriptions (N)
+--   subscribers (1) ──< chat_sessions (N)
+--   subscribers (1) ──< notifications (N)
+--   chat_sessions (1) ──< chat_messages (N)
+--
+-- 参照ドキュメント:
+--   - 改善計画書: docs/crowdfundingchannel_improvement_plan.md (セクション8-2)
+--   - 編集ポリシー: docs/editorial-policy.md
+--   - スコアリング仕様: 5軸100点満点 (セクション4-1)
+-- ============================================================

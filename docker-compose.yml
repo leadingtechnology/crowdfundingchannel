@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cfchannel-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: cfchannel
+      POSTGRES_USER: cfchannel
+      POSTGRES_PASSWORD: cfchannel_dev
+    volumes:
+      - ./docker-data/postgres:/var/lib/postgresql/data
+      - ./docs/ddl:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cfchannel"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

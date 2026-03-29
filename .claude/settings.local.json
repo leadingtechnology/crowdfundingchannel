@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pandoc \"docs/総合分析.docx\" -o /tmp/sougou_bunseki.md)",
+      "Read(//tmp/**)",
+      "Bash(pip install:*)",
+      "Bash(npm --version)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack --yes)",
+      "Bash(cd:*)",
+      "Bash(npm run:*)",
+      "Bash(npm install:*)",
+      "Bash(curl -s http://localhost:3000/articles/real-estate-cf/fudousan-cf-hajimekata)",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(npm uninstall:*)",
+      "Bash(curl -s http://localhost:3000/platforms/cozuchi)",
+      "Bash(pip --version)",
+      "Bash(python:*)",
+      "Bash(.venv/Scripts/python -m pip install -e \".[dev]\")",
+      "Bash(.venv/Scripts/python -m pip install fastapi \"uvicorn[standard]\" \"sqlalchemy[asyncio]\" asyncpg pydantic pydantic-settings httpx alembic)",
+      "Bash(\"D:/temp/crowdfundingchannel/data-pipeline/api/routers/__init__.py\")",
+      "Bash(docker compose:*)",
+      "Bash(docker exec:*)",
+      "Bash(curl -s http://localhost:8001/v1/platforms)",
+      "Bash(curl -s http://localhost:8001/v1/funds)",
+      "Bash(curl -s http://localhost:8001/v1/scores/latest)",
+      "Bash(curl -s http://localhost:8001/openapi.json)",
+      "Bash(curl -s http://localhost:8001/v1/platforms/creal)",
+      "Bash(pkill -f \"uvicorn\")",
+      "Bash(.venv/Scripts/python -m pip install pytest pytest-asyncio httpx)",
+      "Bash(PYTHONIOENCODING=utf-8 .venv/Scripts/python -m pytest tests/test_scoring.py -v)",
+      "Bash(PYTHONIOENCODING=utf-8 .venv/Scripts/python -m pytest tests/ -v)",
+      "Bash(docker ps:*)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:3000)",
+      "Bash(curl -s http://localhost:8001/health)",
+      "Bash(.venv/Scripts/python -m pip install playwright)",
+      "Bash(.venv/Scripts/python -m playwright install chromium)",
+      "Bash(.venv/Scripts/python screenshot.py)"
+    ]
+  }
+}
